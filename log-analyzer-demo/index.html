@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Log collector and analyzer – interactive demo · Yaacov Mettoudi</title>
+<meta name="description" content="Interactive demo of a QA log collector and analyzer designed by Yaacov Mettoudi. Invented data.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%2711%27 fill=%27white%27 stroke=%27%2314171c%27 stroke-width=%276%27/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#fff;--tint:#f3f6fa;--ink:#14171c;--mute:#566070;--rule:#e2e6ec;--red:#e6261f;--blue:#0a5cff;--amber:#f5a300;--green:#00a05a;--amberT:#a36800;--greenT:#00834a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--tint);color:var(--ink);font:15.5px/1.55 Figtree,system-ui,sans-serif}
+h1,h2,h3{margin:0;line-height:1.1;font-weight:800}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(4vw,16px)}
+header.top{background:var(--bg);border-bottom:1px solid var(--rule)}
+header.top .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px max(4vw,16px);flex-wrap:wrap}
+.back{font-weight:700;text-decoration:none;display:flex;align-items:center;gap:9px}
+.back i{width:13px;height:13px;border-radius:50%;border:4px solid var(--ink);display:inline-block}
+.demo-tag{font-size:13px;font-weight:700;background:#fff4d6;color:#7a5200;border:1px solid #f1d58a;border-radius:999px;padding:4px 12px}
+.intro{padding:34px 0 10px}
+.intro h1{font-size:clamp(30px,4.4vw,46px);letter-spacing:-.02em}
+.intro p{color:var(--mute);max-width:72ch;margin:12px 0 0}
+.steps{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0 4px}
+.steps span{font-weight:700;font-size:14px;background:var(--bg);border:1px solid var(--rule);border-radius:999px;padding:6px 14px}
+.steps b{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--ink);color:#fff;font-size:12px;margin-right:6px}
+.panel{background:var(--bg);border:1px solid var(--rule);border-radius:18px;padding:22px;margin:22px 0}
+.panel h2{font-size:24px;display:flex;align-items:center;gap:12px}
+.panel h2::before{content:"";width:36px;height:10px;border-radius:5px;background:var(--c)}
+.panel>p.sub{color:var(--mute);margin:8px 0 18px;max-width:75ch}
+.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.env-pick button,.period select,.go{font:inherit;font-weight:700;border-radius:12px;padding:10px 16px;border:2px solid var(--ink);background:var(--bg);cursor:pointer}
+.env-pick button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.go{background:var(--ink);color:#fff;padding:10px 26px}
+.go:disabled{opacity:.5;cursor:default}
+.period select{padding:9px 12px}
+.label{font-size:13px;font-weight:700;color:var(--mute);display:block;margin-bottom:6px}
+.progress{height:10px;border-radius:5px;background:var(--tint);overflow:hidden;margin:18px 0 6px}
+.progress div{height:100%;width:0;background:var(--blue);transition:width .2s}
+.pmeta{font-size:14px;color:var(--mute);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px;margin-top:16px}
+.pc{border:1px solid var(--rule);border-left:6px solid #cfd5dd;border-radius:12px;padding:10px 12px;font-size:14px;background:var(--bg);cursor:pointer;text-align:left;font-family:inherit;color:inherit}
+.pc b{display:block;font-size:14.5px}
+.pc small{color:var(--mute)}
+.pc.ok{border-left-color:var(--green)}.pc.none{border-left-color:#9aa3b0}.pc.bad{border-left-color:var(--red)}.pc.run{border-left-color:var(--blue);background:#eef4ff}
+.banner{margin-top:16px;border-radius:12px;padding:14px 16px;font-weight:700;display:none}
+.banner.show{display:block}
+.banner.partial{background:#fff1e6;border:1px solid #ffc9a3;color:#8a3b00}
+.banner span{display:block;font-weight:500;margin-top:4px;color:var(--ink)}
+.detail{margin-top:12px;font-size:14px;background:var(--tint);border-radius:12px;padding:12px 14px;display:none}
+.detail.show{display:block}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;border-bottom:1px solid var(--rule);margin-bottom:18px}
+.tabs button{font:inherit;font-weight:700;background:none;border:0;border-bottom:3px solid transparent;padding:10px 12px;color:var(--mute);cursor:pointer}
+.tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--amber)}
+.health{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.hcard{border:1px solid var(--rule);border-radius:14px;padding:14px 16px;border-top:6px solid var(--c)}
+.hcard h3{font-size:18px}
+.hcard p{margin:6px 0 0;color:var(--mute);font-size:14px}
+.kpis{display:flex;gap:18px;margin-top:8px}
+.kpis div{font-size:13px;color:var(--mute)}.kpis b{display:block;font-size:22px;color:var(--ink)}
+.chart{margin-top:18px;border:1px solid var(--rule);border-radius:14px;padding:12px 12px 6px}
+.chart svg{width:100%;height:auto;display:block}
+.chart text{font:600 11px Figtree,sans-serif;fill:var(--mute)}
+.first{margin-top:18px}
+.first h3{font-size:17px;margin-bottom:8px}
+.first ol{margin:0;padding-left:20px}.first li{margin:5px 0}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.filters select,.filters input{font:inherit;border:1px solid var(--rule);border-radius:10px;padding:8px 10px;background:var(--bg)}
+.filters input{flex:1;min-width:180px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font-size:12.5px;color:var(--mute);font-weight:700;padding:8px;border-bottom:2px solid var(--rule)}
+td{padding:9px 8px;border-bottom:1px solid var(--rule);vertical-align:top}
+tbody tr{cursor:pointer}tbody tr:hover{background:var(--tint)}
+tr.sel{background:#eef4ff!important}
+.tag{display:inline-block;font-size:11.5px;font-weight:800;border-radius:6px;padding:1px 7px;margin:1px 3px 1px 0}
+.t-new{background:#e6f6ee;color:var(--greenT)}.t-spike{background:#fff1e6;color:#a84800}.t-dup{background:#eef4ff;color:#0a47c2}
+.lv{font-weight:800;font-size:12px}.lv-ERROR{color:var(--red)}.lv-FATAL{color:#fff;background:var(--red);border-radius:5px;padding:1px 6px}.lv-WARN{color:var(--amberT)}
+.conf{font-size:12px;font-weight:800}.c-STRONG{color:var(--red)}.c-PROBABLE{color:var(--amberT)}.c-WEAK{color:var(--mute)}
+.scroll{overflow-x:auto}
+.case{margin-top:16px;border:1px solid var(--rule);border-radius:14px;padding:16px;display:none;background:#fcfdff}
+.case.show{display:block}
+.case h3{font-size:18px;margin-bottom:6px}
+.case .cols{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:760px){.case .cols{grid-template-columns:1fr}}
+.case h4{margin:12px 0 4px;font-size:14px}
+.case p{margin:0;color:var(--mute);font-size:14px}
+pre{background:#14171c;color:#e8ecf2;border-radius:10px;padding:12px;font-size:12.5px;line-height:1.5;overflow-x:auto;margin:6px 0 0;white-space:pre}
+pre .hl{background:#5a1d1a;color:#fff;display:inline-block;width:100%}
+.inc{border:1px solid var(--rule);border-radius:14px;padding:14px 16px;margin-bottom:12px}
+.inc h3{font-size:17px}
+.inc p{margin:4px 0 8px;color:var(--mute);font-size:14px}
+.seq{display:flex;flex-direction:column;gap:4px;font-size:13.5px}
+.seq div{display:grid;grid-template-columns:96px 120px 1fr;gap:8px}
+.seq div:first-child{font-weight:700}
+.seq code{font-size:12.5px}
+.draft{border:1px solid var(--rule);border-radius:14px;padding:16px;background:#fcfdff}
+.draft dl{display:grid;grid-template-columns:150px 1fr;gap:6px 14px;margin:0;font-size:14px}
+.draft dt{font-weight:700;color:var(--mute)}
+.draft dd{margin:0}
+.copy{font:inherit;font-weight:700;margin-top:12px;border:2px solid var(--ink);background:var(--bg);border-radius:10px;padding:7px 14px;cursor:pointer}
+.note{font-size:13.5px;color:var(--mute);margin-top:12px}
+footer{padding:20px 0 40px;color:var(--mute);font-size:14px}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px;border-radius:6px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="back" href="https://yaacovqa.github.io/#work"><i></i>Yaacov Mettoudi · back to portfolio</a>
+  <span class="demo-tag">Demo with invented data</span>
+</div></header>
+
+<main class="wrap">
+<section class="intro">
+  <h1>Log collector and analyzer</h1>
+  <p>When a bug shows up on a system spread over many computers, the slow part is not fixing it: it is gathering the right logs and finding the line that explains it. I designed two tools for that, and Claude wrote the code. The real ones run on a closed network, so this page replays how they work on a fictional system with made-up computers and logs.</p>
+  <div class="steps"><span><b>1</b>Collect the logs</span><span><b>2</b>Analyze them</span><span><b>3</b>Turn the strongest finding into a bug</span></div>
+</section>
+
+<section class="panel" style="--c:var(--blue)" aria-labelledby="h-col">
+  <h2 id="h-col">1. Collect</h2>
+  <p class="sub">Pick the environments and a time window, press Start. Nothing is installed on the target computers: logs are copied over the network, and every computer that fails gets a plain reason and what to do about it.</p>
+  <div class="row">
+    <div><span class="label">Where from?</span><div class="row env-pick" id="envs"></div></div>
+    <div class="period"><span class="label">How far back?</span>
+      <select id="period"><option>Last hour</option><option selected>Last 2 hours</option><option>Since last collection</option><option>Today</option></select></div>
+    <div><span class="label">&nbsp;</span><button class="go" id="start">Start</button></div>
+  </div>
+  <div class="progress" aria-hidden="true"><div id="bar"></div></div>
+  <div class="pmeta"><span id="pnow">Ready. 16 computers in 3 environments.</span><span id="pfiles"></span></div>
+  <div class="grid" id="grid"></div>
+  <div class="banner partial" id="banner" role="status"></div>
+  <div class="detail" id="pcdetail"></div>
+</section>
+
+<section class="panel" style="--c:var(--amber)" aria-labelledby="h-an">
+  <h2 id="h-an">2. Analyze</h2>
+  <p class="sub">The analyzer reads the collected folder (it never writes in it), recognises 9 log formats, groups every variant of a message into one issue and compares it with earlier collections. Everything ends up in one HTML page that can be sent to a developer.</p>
+  <div class="tabs" role="tablist" id="tabs">
+    <button role="tab" aria-selected="true" data-t="ov">Overview</button>
+    <button role="tab" aria-selected="false" data-t="iss">Needs attention</button>
+    <button role="tab" aria-selected="false" data-t="inc">Incidents</button>
+    <button role="tab" aria-selected="false" data-t="bug">Bug draft</button>
+  </div>
+  <div id="t-ov" role="tabpanel"></div>
+  <div id="t-iss" role="tabpanel" hidden></div>
+  <div id="t-inc" role="tabpanel" hidden></div>
+  <div id="t-bug" role="tabpanel" hidden></div>
+</section>
+</main>
+<footer class="wrap">Fictional system, computers, components and logs. The real tools: PowerShell (collector) and Python (analyzer), no external packages. Design and testing by Yaacov Mettoudi, code written by Claude.</footer>
+
+<script>
+const ENVS=[{id:'Lab',c:'var(--green)'},{id:'Staging',c:'var(--blue)'},{id:'Field',c:'var(--amber)'}];
+const MACH=[
+ {env:'Lab',n:'lab-gw-01',r:'gateway',res:'ok',f:42},{env:'Lab',n:'lab-app-01',r:'order-service',res:'ok',f:57},{env:'Lab',n:'lab-app-02',r:'order-service',res:'ok',f:61},
+ {env:'Lab',n:'lab-db-01',r:'db-proxy',res:'none',f:0,why:'Log folders exist but nothing new in the last 2 hours. Newest log: 3 days old (environment not used today, not a fault).'},
+ {env:'Lab',n:'lab-ui-01',r:'kiosk-ui',res:'ok',f:18},
+ {env:'Staging',n:'stg-gw-01',r:'gateway',res:'ok',f:39},{env:'Staging',n:'stg-app-01',r:'order-service',res:'ok',f:73},{env:'Staging',n:'stg-app-02',r:'order-service',res:'ok',f:70},
+ {env:'Staging',n:'stg-pay-01',r:'payment-worker',res:'ok',f:44},{env:'Staging',n:'stg-db-01',r:'db-proxy',res:'ok',f:25},
+ {env:'Field',n:'fld-gw-01',r:'gateway',res:'ok',f:36},{env:'Field',n:'fld-app-01',r:'order-service',res:'ok',f:66},
+ {env:'Field',n:'fld-app-02',r:'order-service',res:'bad',f:0,why:'Computer not reachable: file sharing port closed. Ping answers, so the computer is on: a firewall or the sharing service blocks it. What to do: check the firewall rule on fld-app-02, then run again.'},
+ {env:'Field',n:'fld-pay-01',r:'payment-worker',res:'ok',f:48},{env:'Field',n:'fld-sch-01',r:'scheduler',res:'ok',f:21},
+ {env:'Field',n:'fld-ui-01',r:'kiosk-ui',res:'bad',f:0,why:'Login refused: the account used for collection is locked on this computer. What to do: unlock the service account, then run "Since last collection" to catch up.'}
+];
+const $=s=>document.querySelector(s);
+const sel=new Set(ENVS.map(e=>e.id));
+const envBox=$('#envs');
+ENVS.forEach(e=>{const b=document.createElement('button');b.textContent=e.id;b.setAttribute('aria-pressed','true');
+ b.onclick=()=>{sel.has(e.id)?sel.delete(e.id):sel.add(e.id);b.setAttribute('aria-pressed',sel.has(e.id));drawGrid();};envBox.appendChild(b)});
+function drawGrid(state={}){const g=$('#grid');g.innerHTML='';
+ MACH.filter(m=>sel.has(m.env)).forEach(m=>{const d=document.createElement('button');d.className='pc '+(state[m.n]||'');d.type='button';
+  const st=state[m.n];const lab=st==='ok'?m.f+' files':st==='none'?'Nothing new':st==='bad'?'Problem':st==='run'?'Collecting…':m.r;
+  d.innerHTML=`<b>${m.n}</b><small>${m.env} · ${lab}</small>`;
+  d.onclick=()=>{if(!st||st==='run')return;const box=$('#pcdetail');box.classList.add('show');
+   box.innerHTML=`<b>${m.n}</b> (${m.env}, ${m.r}): `+(st==='ok'?`${m.f} log files copied from 3 folders. Nothing to do.`:m.why);};
+  g.appendChild(d)});
+ const n=MACH.filter(m=>sel.has(m.env)).length;$('#start').disabled=!n;if(!running)$('#pnow').textContent=`Ready. ${n} computers in ${sel.size} environment${sel.size>1?'s':''}.`;}
+let running=false;
+$('#start').onclick=()=>{running=true;$('#start').disabled=true;$('#banner').className='banner partial';$('#pcdetail').className='detail';
+ const list=MACH.filter(m=>sel.has(m.env));const state={};let i=0,files=0;const t0=Date.now();
+ const step=()=>{if(i>0){const m=list[i-1];state[m.n]=m.res;files+=m.f;}
+  if(i<list.length){state[list[i].n]='run';$('#pnow').textContent='Collecting '+list[i].n+'…';}
+  $('#bar').style.width=(i/list.length*100)+'%';$('#pfiles').textContent=files+' files · '+((Date.now()-t0)/1000).toFixed(1)+' s';
+  drawGrid(state);
+  if(i++<list.length){setTimeout(step,170);}else{running=false;$('#start').disabled=false;$('#pnow').textContent='Done.';
+   const bad=list.filter(m=>m.res==='bad'),none=list.filter(m=>m.res==='none');const b=$('#banner');b.classList.add('show');
+   b.innerHTML=bad.length?`PARTIAL: ${list.length-bad.length} of ${list.length} computers collected.<span>${bad.length} problem${bad.length>1?'s':''} (${bad.map(x=>x.n).join(', ')}), ${none.length} with nothing new. Click a computer for the reason and what to do. On the real network this takes about a minute instead of 20 to 30 by hand.</span>`
+    :`ALL GOOD: ${list.length} computers collected.<span>${files} files, ready for the analyzer.</span>`;
+   b.style.background=bad.length?'':'#e6f6ee';b.style.borderColor=bad.length?'':'#9fdcbc';b.style.color=bad.length?'':'#005c33';}};
+ step();};
+drawGrid();
+
+/* ---------- analyzer data (fictional) ---------- */
+const ISS=[
+ {id:1,lv:'FATAL',env:'Field',comp:'payment-worker',title:'Unhandled exception in settlement batch: Collection was modified during enumeration',n:3,m:['fld-pay-01'],first:'14:02:11',tags:['new'],conf:'STRONG',fmt:'NLog',
+  why:'FATAL, new, and written 40 s before the only restart of payment-worker on fld-pay-01.',
+  meaning:'The settlement batch changes a list while looping over it. The worker crashes and restarts, and the batch in progress is lost.',
+  check:'Whether payments queued between 14:02 and 14:03 were settled after the restart.',
+  log:['2026-03-12 14:02:10.884|INFO|PaymentWorker|Batch 7712 started, 214 items','2026-03-12 14:02:11.031|FATAL|PaymentWorker|Unhandled exception in settlement batch: Collection was modified; enumeration operation may not execute.','2026-03-12 14:02:11.032|ERROR|PaymentWorker|   at Settlement.Run() line 188','2026-03-12 14:02:51.400|INFO|ServiceHost|payment-worker starting (pid 5520)'],hl:1,
+  exp:'The settlement batch completes and every queued payment is settled.',act:'The worker crashes on an unhandled exception at 14:02:11 and restarts 40 s later; batch 7712 is not resumed.'},
+ {id:2,lv:'ERROR',env:'Field',comp:'gateway',title:'Upstream timeout after N ms calling order-service',n:412,m:['fld-gw-01'],first:'14:01:58',tags:['spike'],conf:'PROBABLE',fmt:'spdlog',
+  why:'412 times today against about 20 usually (spike), starting 13 s before the crash above.',
+  meaning:'The gateway waits too long for order-service and gives up. Here it is a consequence: order-service was waiting on payment-worker.',
+  check:'If the timeouts stop after 14:03 (restart of payment-worker), report them inside the same bug instead of a new one.',
+  log:['[2026-03-12 14:01:58.120] [gateway] [warning] slow response from order-service: 1840 ms','[2026-03-12 14:01:58.990] [gateway] [error] Upstream timeout after 3000 ms calling order-service','[2026-03-12 14:01:59.004] [gateway] [error] Upstream timeout after 3000 ms calling order-service'],hl:1,
+  exp:'order-service answers the gateway in under 3 s.',act:'412 upstream timeouts from 14:01:58, first one 13 s before the payment-worker crash.'},
+ {id:3,lv:'ERROR',env:'Staging',comp:'order-service',title:'Retry N/5 on db-proxy: connection reset',n:96,m:['stg-app-01','stg-app-02'],first:'09:14:40',tags:['dup'],conf:'WEAK',fmt:'log4net',
+  why:'Recovers by itself on the next retry; an open bug already looks the same (BUG-1042).',
+  meaning:'A database connection is dropped and re-opened. Annoying in the logs, but no request is lost.',
+  check:'Add this collection as evidence to BUG-1042 instead of opening a duplicate.',
+  log:['2026-03-12 09:14:40,112 [12] WARN  Orders.Db - Retry 1/5 on db-proxy: connection reset','2026-03-12 09:14:40,410 [12] INFO  Orders.Db - Reconnected'],hl:0,
+  exp:'No connection resets between order-service and db-proxy.',act:'96 resets, each recovered on the first retry.'},
+ {id:4,lv:'WARN',env:'Lab',comp:'kiosk-ui',title:'Image not found: <FILE>, using placeholder',n:38,m:['lab-ui-01'],first:'10:30:02',tags:[],conf:'WEAK',fmt:'Python logging',
+  why:'Content problem, same file every time; logged as a warning so nobody notices it.',
+  meaning:'A product picture is missing from the installed package. The screen shows a grey placeholder.',
+  check:'Report once to the content owner, with the file name, rather than as a software bug.',
+  log:['2026-03-12 10:30:02,551 WARNING kiosk.assets: Image not found: banner_spring.png, using placeholder'],hl:0,
+  exp:'All product images are present in the package.',act:'banner_spring.png is missing; a placeholder is shown 38 times.'},
+ {id:5,lv:'ERROR',env:'Field',comp:'scheduler',title:'Job "nightly-export" skipped: previous run still active',n:2,m:['fld-sch-01'],first:'02:00:00',tags:['new'],conf:'PROBABLE',fmt:'syslog',
+  why:'New, rare, and on 1 computer only.',
+  meaning:'The nightly export did not run because yesterday\'s run never ended. The export file for the day is missing.',
+  check:'Why the previous run hung: look at the scheduler log just before 02:00.',
+  log:['Mar 12 02:00:00 fld-sch-01 scheduler[811]: Job "nightly-export" skipped: previous run still active (started Mar 11 02:00:00)'],hl:0,
+  exp:'nightly-export runs every night at 02:00.',act:'The job was skipped two nights in a row because the previous run never finished.'},
+ {id:6,lv:'WARN',env:'Staging',comp:'gateway',title:'TLS certificate expires in N days',n:24,m:['stg-gw-01'],first:'00:00:05',tags:[],conf:'WEAK',fmt:'JSON lines',
+  why:'Not a failure yet, but it has a date.',meaning:'The staging certificate expires soon. When it does, every client call fails.',
+  check:'Tell whoever owns the certificate, with the expiry date.',
+  log:['{"ts":"2026-03-12T00:00:05Z","level":"warn","svc":"gateway","msg":"TLS certificate expires in 9 days"}'],hl:0,
+  exp:'The certificate is renewed before expiry.',act:'It expires in 9 days; no renewal is planned in the logs.'}
+];
+const ord={FATAL:0,ERROR:1,WARN:2};
+/* Overview */
+(function(){const h={Lab:'green',Staging:'amber',Field:'red'};const nb={Lab:0,Staging:0,Field:0},ne={Lab:0,Staging:0,Field:0};
+ ISS.forEach(i=>{ne[i.env]+=i.n;if(i.conf!=='WEAK')nb[i.env]++});
+ const lbl={green:'Healthy',amber:'Look at it',red:'Problems'};
+ let html='<div class="health">'+ENVS.map(e=>`<div class="hcard" style="--c:var(--${h[e.id]})"><h3>${e.id}</h3><p>${lbl[h[e.id]]}</p>
+ <div class="kpis"><div><b>${ne[e.id]}</b>errors and warnings</div><div><b>${nb[e.id]}</b>bug candidates</div></div></div>`).join('')+'</div>';
+ // timeline svg
+ const W=760,H=170,P=30;const hours=[...Array(16)].map((_,k)=>k+6);
+ const val=(env,hh)=>{let v=3+((hh*7+env.length*3)%5);if(env==='Field'&&hh===14)v=46;if(env==='Field'&&hh===15)v=12;if(env==='Staging'&&hh===9)v=22;if(env==='Field'&&hh===6)v=4;return v};
+ const mx=50,xs=(k)=>P+k*(W-P-10)/(hours.length-1),ys=v=>H-24-(v/mx)*(H-44);
+ let svg=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Errors per hour by environment, with a peak in Field at 14:00 and a restart marked">`;
+ [0,25,50].forEach(v=>svg+=`<line x1="${P}" x2="${W-10}" y1="${ys(v)}" y2="${ys(v)}" stroke="#e2e6ec"/><text x="4" y="${ys(v)+4}">${v}</text>`);
+ hours.forEach((hh,k)=>{if(k%2===0)svg+=`<text x="${xs(k)}" y="${H-6}" text-anchor="middle">${hh}:00</text>`});
+ svg+=`<line x1="${xs(8.1)}" x2="${xs(8.1)}" y1="14" y2="${H-24}" stroke="#14171c" stroke-dasharray="4 4"/><text x="${xs(8.1)+6}" y="22" style="fill:#14171c">restart, fld-pay-01</text>`;
+ ENVS.forEach(e=>{svg+=`<polyline fill="none" stroke="${e.c}" stroke-width="3.5" stroke-linejoin="round" points="${hours.map((hh,k)=>xs(k)+','+ys(val(e.id,hh))).join(' ')}"/>`});
+ svg+='</svg>';
+ html+=`<div class="chart">${svg}<div class="row" style="gap:16px;font-size:13px;color:var(--mute);padding:4px 6px">${ENVS.map(e=>`<span><span style="display:inline-block;width:18px;height:5px;border-radius:3px;background:${e.c};vertical-align:middle"></span> ${e.id}</span>`).join('')}</div></div>`;
+ html+=`<div class="first"><h3>Look at these first</h3><ol>
+ <li><b>Field, payment-worker:</b> crash at 14:02:11, then a restart. Strongest bug candidate. <a href="#" data-open="1">Open the case</a></li>
+ <li><b>Field, gateway:</b> timeouts spike 13 s before that crash. Probably the same story. <a href="#" data-open="2">Open the case</a></li>
+ <li><b>Field, scheduler:</b> the nightly export was skipped. New today. <a href="#" data-open="5">Open the case</a></li></ol></div>`;
+ $('#t-ov').innerHTML=html;})();
+/* Needs attention */
+(function(){const p=$('#t-iss');
+ p.innerHTML=`<div class="filters"><select id="fenv" aria-label="Environment"><option value="">All environments</option>${ENVS.map(e=>`<option>${e.id}</option>`).join('')}</select>
+ <select id="flv" aria-label="Level"><option value="">All levels</option><option>FATAL</option><option>ERROR</option><option>WARN</option></select>
+ <input id="fq" type="search" placeholder="Search a word, a component or a computer" aria-label="Search"></div>
+ <div class="scroll"><table><thead><tr><th>Level</th><th>Issue (all variants grouped)</th><th>Env.</th><th>Count</th><th>Computers</th><th>Tool's confidence</th></tr></thead><tbody id="ib"></tbody></table></div>
+ <div class="case" id="case"></div>`;
+ const draw=()=>{const fe=$('#fenv').value,fl=$('#flv').value,q=$('#fq').value.toLowerCase();
+  $('#ib').innerHTML=ISS.filter(i=>(!fe||i.env===fe)&&(!fl||i.lv===fl)&&(!q||(i.title+i.comp+i.m.join(' ')).toLowerCase().includes(q)))
+  .sort((a,b)=>ord[a.lv]-ord[b.lv]||b.n-a.n).map(i=>`<tr data-id="${i.id}"><td><span class="lv lv-${i.lv}">${i.lv}</span></td><td><b>${i.comp}</b>: ${esc(i.title)}<br>${i.tags.map(t=>`<span class="tag t-${t}">${t==='new'?'NEW':t==='spike'?'SPIKE':'ALREADY REPORTED?'}</span>`).join('')}</td><td>${i.env}</td><td>${i.n}</td><td>${i.m.length}</td><td><span class="conf c-${i.conf}">${i.conf}</span></td></tr>`).join('')||'<tr><td colspan="6">No issue matches.</td></tr>';
+  document.querySelectorAll('#ib tr[data-id]').forEach(r=>r.onclick=()=>openCase(+r.dataset.id));};
+ ['#fenv','#flv','#fq'].forEach(s=>$(s).oninput=draw);draw();})();
+function esc(s){return s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]))}
+function openCase(id){const i=ISS.find(x=>x.id===id);showTab('iss');
+ document.querySelectorAll('#ib tr').forEach(r=>r.classList.toggle('sel',+r.dataset.id===id));
+ const c=$('#case');c.classList.add('show');
+ c.innerHTML=`<h3>${i.comp}: ${esc(i.title)}</h3><div class="cols"><div><h4>What it means</h4><p>${i.meaning}</p><h4>What to check</h4><p>${i.check}</p><h4>Why the tool flags it (${i.conf})</h4><p>${i.why}</p></div>
+ <div><h4>Where</h4><p>${i.m.join(', ')} · ${i.env} · first seen ${i.first} · format: ${i.fmt}</p><h4>Log lines around the first occurrence</h4>
+ <pre>${i.log.map((l,k)=>k===i.hl?`<span class="hl">${esc(l)}</span>`:esc(l)).join('\n')}</pre></div></div>
+ <button class="copy" onclick="openBug(${i.id})">Turn into a bug draft</button>`;
+ c.scrollIntoView({behavior:'smooth',block:'nearest'});}
+/* Incidents */
+$('#t-inc').innerHTML=`<p class="note" style="margin:0 0 12px">Errors that start together on several computers are shown as one story. Rows are in time order across all the computers, so you can see where it started and what followed.</p>
+<div class="inc"><h3>Field, 14:01:58 to 14:02:51: settlement crash</h3><p>3 computers, 4 components, 53 s. Ends with the restart of payment-worker.</p>
+<div class="seq"><div><span>14:01:58.1</span><span>fld-gw-01</span><code>gateway: slow response from order-service: 1840 ms</code></div>
+<div><span>14:01:58.9</span><span>fld-gw-01</span><code>gateway: Upstream timeout after 3000 ms calling order-service</code></div>
+<div><span>14:02:03.4</span><span>fld-app-01</span><code>order-service: waiting for payment-worker (queue 214)</code></div>
+<div><span>14:02:11.0</span><span>fld-pay-01</span><code>payment-worker: Unhandled exception in settlement batch</code></div>
+<div><span>14:02:51.4</span><span>fld-pay-01</span><code>service host: payment-worker starting</code></div></div>
+<p class="note">The gateway noticed first, but only because it was waiting on a queue that payment-worker had stopped emptying. One bug on payment-worker, with all of this as evidence, not three.</p></div>
+<div class="inc"><h3>Staging, 09:14 to 09:16: database connection resets</h3><p>2 computers, 1 component. Recovered by itself; matches an open bug.</p></div>`;
+/* Bug draft */
+function openBug(id){const i=ISS.find(x=>x.id===id);showTab('bug');
+ $('#t-bug').innerHTML=`<div class="draft"><dl><dt>Title</dt><dd><b>${i.env} > ${i.comp} > ${esc(i.title.replace(/:.*/,''))}</b></dd>
+ <dt>Severity</dt><dd>${i.lv==='FATAL'?'High':i.conf==='PROBABLE'?'Medium':'Low'}</dd><dt>Found in</dt><dd>${i.env} environment</dd>
+ <dt>Expected result</dt><dd>${i.exp}</dd><dt>Actual result</dt><dd>${i.act}</dd>
+ <dt>Evidence to attach</dt><dd>${i.m[0]}: ${i.comp} log, first occurrence at ${i.first} (${i.fmt}); the analysis page.</dd>
+ <dt>Already reported?</dt><dd>${i.tags.includes('dup')?'An open bug looks the same: BUG-1042. Add the evidence there.':'No similar open bug found. A new bug is justified.'}</dd>
+ <dt>Still to add by QA</dt><dd>Scenario steps, version, reproduction rate, screenshot or video.</dd></dl>
+ <button class="copy" id="cp">Copy the draft</button><p class="note">The tool prepares the draft; a person reviews it and opens the bug. It never creates anything by itself.</p></div>`;
+ $('#cp').onclick=()=>{navigator.clipboard?.writeText($('#t-bug .draft dl').innerText).then(()=>$('#cp').textContent='Copied',()=>{});};}
+openBug(1);
+function showTab(t){document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t));
+ ['ov','iss','inc','bug'].forEach(k=>$('#t-'+k).hidden=k!==t);}
+document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>showTab(b.dataset.t));
+document.addEventListener('click',e=>{const a=e.target.closest('[data-open]');if(a){e.preventDefault();openCase(+a.dataset.open);}});
+</script>
+</body>
+</html>
