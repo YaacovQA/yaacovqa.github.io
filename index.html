@@ -4,7 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Yaacov Mettoudi – QA</title>
-<meta name="description" content="Yaacov Mettoudi, QA engineer and task force QA lead in Israel: simulation systems, root cause analysis and AI-assisted QA tools.">
+<meta name="description" content="Yaacov Mettoudi, QA engineer and task force QA lead in Ramat Gan, Israel: simulation systems, root cause analysis and AI-assisted QA tools.">
+<link rel="canonical" href="https://yaacovqa.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yaacovqa.github.io/">
+<meta property="og:title" content="Yaacov Mettoudi – QA engineer and task force QA lead">
+<meta property="og:description" content="QA engineer in Ramat Gan: simulation systems, root cause analysis and AI-assisted QA tools.">
+<meta property="og:image" content="https://yaacovqa.github.io/og-image.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%2711%27 fill=%27white%27 stroke=%27%2314171c%27 stroke-width=%276%27/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -21,10 +30,13 @@ html{scroll-padding-top:72px;scroll-behavior:smooth}
 :focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:6px}
 .sec{display:flex;align-items:center;gap:14px;font-size:clamp(28px,3.6vw,40px);margin-bottom:28px}
 .sec::before{content:"";width:44px;height:12px;border-radius:6px;background:var(--c,var(--ink));flex:none}
+.skip{position:absolute;left:12px;top:-60px;z-index:10;background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:8px;font-weight:700}.skip:focus{top:12px}
+@media print{body{-webkit-print-color-adjust:exact;print-color-adjust:exact}header{position:static}.skip{display:none}.map .line{animation:none;stroke-dashoffset:0}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
+<a class="skip" href="#about">Skip to content</a>
 
 <style>
 header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--rule);padding:0 max(5vw,16px)}
@@ -52,14 +64,15 @@ nav a:hover{color:var(--ink)}
 .hero h1{font-size:clamp(46px,7vw,80px);letter-spacing:-.025em}
 .role{font-size:clamp(20px,2.3vw,25px);font-weight:700;margin:14px 0 12px}
 .lede{color:var(--mute);max-width:48ch;margin:0 0 26px;font-size:17px}
-.btns{display:flex;flex-wrap:wrap;gap:10px}
-.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:999px;font-weight:700;text-decoration:none;border:2px solid var(--ink);background:var(--bg);transition:transform .15s}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 17px;border-radius:999px;font-weight:700;text-decoration:none;border:2px solid var(--ink);background:var(--bg);transition:transform .15s}
 .btn.main{background:var(--ink);color:var(--bg)}
 .btn:hover{transform:translateY(-2px)}
 .map{margin:0;background:var(--bg);border-radius:22px;padding:18px 18px 10px;border:1px solid var(--rule)}
 .map svg{width:100%;height:auto;display:block}
 .map text{font:600 13.5px Figtree,sans-serif;fill:var(--ink)}
 .map .tag{font-weight:800;font-size:14px}
+.map .t-amber{fill:light-dark(#a36800,var(--amber))}.map .t-green{fill:light-dark(#00834a,var(--green))}
 .map .st{fill:var(--bg);stroke-width:4}
 .map .line{fill:none;stroke-width:14;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:600;stroke-dashoffset:600;animation:draw 1.3s ease-out forwards}
 @keyframes draw{to{stroke-dashoffset:0}}
@@ -78,9 +91,9 @@ nav a:hover{color:var(--ink)}
     <p class="lede">I test complex systems and find out why they fail. Three years in QA, from CPUs to real-time training simulators, and a healthy suspicion of anything that “works on my machine”.</p>
     <div class="btns">
       <a class="btn main" href="mailto:yaacov415@gmail.com">Email me</a>
-      <a class="btn" href="https://www.linkedin.com/in/yaacov-mettoudi-0b5a25161/">LinkedIn</a>
-      <a class="btn" href="Yaacov-Mettoudi-CV-EN.pdf">CV in English</a>
-      <a class="btn" href="Yaacov-Mettoudi-CV-HE.pdf" lang="he">קורות חיים</a>
+      <a class="btn" href="https://www.linkedin.com/in/yaacov-mettoudi-0b5a25161/" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn" href="Yaacov-Mettoudi-CV-EN.pdf" target="_blank" rel="noopener">CV in English</a>
+      <a class="btn" href="Yaacov-Mettoudi-CV-HE.pdf" lang="he" target="_blank" rel="noopener">קורות חיים</a>
     </div>
   </div>
   <figure class="map">
@@ -90,12 +103,12 @@ nav a:hover{color:var(--ink)}
       <path class="line" stroke="var(--blue)" d="M20 360H150L300 210" style="animation-delay:.15s"/>
       <path class="line" stroke="var(--amber)" d="M540 60H450L300 210" style="animation-delay:.3s"/>
       <path class="line" stroke="var(--green)" d="M540 360H450L300 210" style="animation-delay:.45s"/>
-      <g class="st"><circle cx="50" cy="90" r="8" stroke="var(--red)"/><circle cx="112" cy="90" r="8" stroke="var(--red)"/><circle cx="200" cy="150" r="8" stroke="var(--red)"/>
+      <g class="st"><circle cx="42" cy="90" r="8" stroke="var(--red)"/><circle cx="128" cy="90" r="8" stroke="var(--red)"/><circle cx="200" cy="150" r="8" stroke="var(--red)"/>
       <circle cx="60" cy="360" r="8" stroke="var(--blue)"/><circle cx="130" cy="360" r="8" stroke="var(--blue)"/><circle cx="220" cy="290" r="8" stroke="var(--blue)"/>
       <circle cx="500" cy="60" r="8" stroke="var(--amber)"/><circle cx="400" cy="110" r="8" stroke="var(--amber)"/>
       <circle cx="500" cy="360" r="8" stroke="var(--green)"/><circle cx="390" cy="300" r="8" stroke="var(--green)"/></g>
-      <text class="lbl" x="50" y="68" text-anchor="middle">Test design</text>
-      <text class="lbl" x="108" y="118" text-anchor="middle">End-to-end</text>
+      <text class="lbl" x="42" y="68" text-anchor="start" dx="-22">Test design</text>
+      <text class="lbl" x="128" y="68" text-anchor="middle" dx="14">End-to-end</text>
       <text class="lbl" x="214" y="146">Regression</text>
       <text class="lbl" x="60" y="390" text-anchor="middle">Jira</text>
       <text class="lbl" x="130" y="390" text-anchor="middle">Postman</text>
@@ -106,8 +119,8 @@ nav a:hover{color:var(--ink)}
       <text class="lbl" x="404" y="305">Real-time DDS</text>
       <text class="tag" x="20" y="124" style="fill:var(--red)">Testing</text>
       <text class="tag" x="20" y="336" style="fill:var(--blue)">Tools</text>
-      <text class="tag" x="540" y="94" text-anchor="end" style="fill:var(--amber)">AI</text>
-      <text class="tag" x="540" y="336" text-anchor="end" style="fill:var(--green)">Systems</text>
+      <text class="tag t-amber" x="540" y="94" text-anchor="end">AI</text>
+      <text class="tag t-green" x="540" y="336" text-anchor="end">Systems</text>
       <circle cx="300" cy="210" r="28" fill="var(--bg)" stroke="var(--ink)" stroke-width="7"/>
       <text class="you" x="300" y="268" text-anchor="middle" style="font-weight:800;font-size:16px">Yaacov</text>
     </svg>
@@ -125,7 +138,7 @@ nav a:hover{color:var(--ink)}
 <section class="band about" id="about"><div class="wrap">
   <div>
     <h2 class="sec" style="--c:var(--red)">About</h2>
-    <div class="facts"><span>Tel Aviv area</span><span>French, Hebrew, English</span><span>3+ years in QA</span></div>
+    <div class="facts"><span>Ramat Gan</span><span>French, Hebrew, English</span><span>3+ years in QA</span></div>
   </div>
   <div>
     <p>The part of QA I enjoy most is the investigation: a scenario that fails one time in twenty, or a log that doesn't add up. I keep digging until I can explain the cause to a developer in two sentences, ideally without starting an argument.</p>
@@ -157,7 +170,7 @@ nav a:hover{color:var(--ink)}
   <ol class="stops">
     <li class="stop now">
       <div class="when">2025 to now</div>
-      <h3><a href="https://www.bagirasys.com/">Bagira Systems</a></h3>
+      <h3><a href="https://www.bagirasys.com/" target="_blank" rel="noopener">Bagira Systems</a></h3>
       <p class="ctx">Simulation training systems for defense clients, made of many components (IOS, IG, CGFX, BTrack, BBroker) running on Windows.</p>
       <p class="sub">Task Force QA Lead, BIST / WarTac <span>Dec 2026 to now</span></p>
       <ul>
@@ -167,7 +180,7 @@ nav a:hover{color:var(--ink)}
       </ul>
       <p class="sub">QA Specialist, Simulation and Test team <span>2025 to Dec 2026</span></p>
       <ul>
-        <li>Ran validation campaigns on the test environment before new versions reached the main environments, traced failures through component logs to the root cause, and filed bugs in Azure DevOps / TFS.</li>
+        <li>Wrote test cases and ran full-system regression on every new version received, on the test environment and before it reached the main environments; traced failures through component logs to the root cause and filed bugs in Azure DevOps / TFS.</li>
         <li>Wrote ATP / ATR acceptance procedures and reports for customer sites and the Gorilla console, in English and Hebrew.</li>
         <li>Ran ATPs and delivered versions and products to customers on site, in Switzerland and elsewhere, and got them validated by the customer. Projects included ADS, a multi-station traffic and CGF simulation system.</li>
       </ul>
@@ -190,7 +203,7 @@ nav a:hover{color:var(--ink)}
       <div class="when">2023 to 2024</div>
       <h3>Freelance web developer and QA</h3>
       <ul>
-        <li>Built and launched the Shopify store of <a href="https://panzer-delicatessen.com/en">Panzer Delicatessen</a>, a kosher deli in Netanya, and tested it end to end before going live.</li>
+        <li>Built and launched the Shopify store of <a href="https://panzer-delicatessen.com/en" target="_blank" rel="noopener">Panzer Delicatessen</a>, a kosher deli in Netanya, and tested it end to end before going live.</li>
       </ul>
     </li>
   </ol>
@@ -219,13 +232,13 @@ nav a:hover{color:var(--ink)}
       <span class="k">Test report</span>
       <h3>Burger Bar: exploratory QA on a live site</h3>
       <p>A week of testing on a live restaurant ordering site, web and mobile. 22 bugs documented in Jira with steps, evidence and severity, plus a full test summary report with recommendations.</p>
-      <a class="go" href="Burger-Bar-Test-Summary-Report.pdf">Read the report</a>
+      <a class="go" href="Burger-Bar-Test-Summary-Report.pdf" target="_blank" rel="noopener">Read the report</a>
     </div>
     <div class="card" style="--c:var(--green)">
       <span class="k">Freelance</span>
       <h3>Panzer Delicatessen online store</h3>
       <p>Built and launched on Shopify for a kosher deli: catalog, cart, checkout and multilingual pages, tested across devices before launch.</p>
-      <a class="go" href="https://panzer-delicatessen.com/en">Visit the store</a>
+      <a class="go" href="https://panzer-delicatessen.com/en" target="_blank" rel="noopener">Visit the store</a>
     </div>
   </div>
 </div></section>
@@ -244,7 +257,7 @@ nav a:hover{color:var(--ink)}
 <section class="band" id="skills"><div class="wrap">
   <h2 class="sec" style="--c:var(--green)">Skills</h2>
   <div class="lines">
-    <div class="ln" style="--c:var(--red)"><h3>Testing</h3><ul><li>Test design: STP, STD, ATP / ATR</li><li>Validation campaigns, end-to-end, regression</li><li>Load and stability testing</li><li>Root cause analysis</li></ul></div>
+    <div class="ln" style="--c:var(--red)"><h3>Testing</h3><ul><li>Test design: STP, STD, ATP / ATR</li><li>Test case writing, full-system regression on every new version</li><li>Validation campaigns, end-to-end</li><li>Load and stability testing</li><li>Root cause analysis</li></ul></div>
     <div class="ln" style="--c:var(--blue)"><h3>Tools</h3><ul><li>Azure DevOps (TFS), Jira, TestRail</li><li>Postman and REST APIs</li><li>Wireshark, DDS Monitor, GBB Explorer</li><li>SQL, JSON, HTML, CSS</li></ul></div>
     <div class="ln" style="--c:var(--amber)"><h3>AI</h3><ul><li>QA tools I design and have built with Claude</li><li>Claude connected to Azure DevOps</li><li>"Senior QA Agent" prompt for the team</li><li>Claude, Gemini, NotebookLM, Nano Banana</li></ul></div>
     <div class="ln" style="--c:var(--green)"><h3>Systems</h3><ul><li>Multi-station simulation systems</li><li>Distributed and client-server systems</li><li>Real-time data (DDS)</li><li>Hardware integration</li></ul></div>
@@ -269,8 +282,8 @@ nav a:hover{color:var(--ink)}
   <div>
     <h2 class="sec" style="--c:var(--blue)">Languages</h2>
     <h3>French</h3><p>Native</p>
-    <h3>Hebrew</h3><p>Fluent</p>
-    <h3>English</h3><p>Fluent</p>
+    <h3>Hebrew</h3><p>Near-native, at ease in any discussion</p>
+    <h3>English</h3><p>Near-native, at ease in any discussion</p>
   </div>
 </div></section>
 
@@ -284,11 +297,11 @@ footer p{max-width:56ch;margin:0 0 24px;opacity:.85}
 </style>
 <footer class="band" id="contact"><div class="wrap">
   <h2>Contact</h2>
-  <p>I'm open to new QA roles in Israel. Email is the quickest way to reach me.</p>
+  <p>I live in Ramat Gan and I'm open to new QA roles in the Tel Aviv area. Email is the quickest way to reach me.</p>
   <div class="contacts">
     <a href="mailto:yaacov415@gmail.com">yaacov415@gmail.com</a>
     <a href="tel:+972549431930">+972 54 943 1930</a>
-    <a href="https://www.linkedin.com/in/yaacov-mettoudi-0b5a25161/">LinkedIn</a>
+    <a href="https://www.linkedin.com/in/yaacov-mettoudi-0b5a25161/" target="_blank" rel="noopener">LinkedIn</a>
   </div>
   <p class="small">Found a bug on this page? Tell me. Professional habit.</p>
 </div></footer>
