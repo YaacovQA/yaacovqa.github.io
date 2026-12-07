@@ -80,33 +80,33 @@ nav a:hover{color:var(--ink)}
   </div>
   <figure class="map" style="margin:0">
     <svg viewBox="0 0 560 420" role="img" aria-labelledby="mapt">
-      <title id="mapt">A transit map of Yaacov's skills: the Testing, Automation, AI and Systems lines meet at one interchange.</title>
+      <title id="mapt">A transit map of Yaacov's skills: the Testing, Tools, AI and Systems lines meet at one interchange.</title>
       <path class="line draw" stroke="var(--red)" d="M20 90H140L260 210H300"/>
       <path class="line draw" stroke="var(--blue)" d="M20 360H150L300 210" style="animation-delay:.15s"/>
       <path class="line draw" stroke="var(--amber)" d="M540 60H450L300 210" style="animation-delay:.3s"/>
       <path class="line draw" stroke="var(--green)" d="M540 360H450L300 210" style="animation-delay:.45s"/>
       <g class="st"><circle cx="50" cy="90" r="8" stroke="var(--red)"/><circle cx="112" cy="90" r="8" stroke="var(--red)"/><circle cx="200" cy="150" r="8" stroke="var(--red)"/>
-      <circle cx="60" cy="360" r="8" stroke="var(--blue)"/><circle cx="130" cy="360" r="8" stroke="var(--blue)"/><circle cx="220" cy="290" r="8" stroke="var(--blue)" stroke-opacity=".4"/>
+      <circle cx="60" cy="360" r="8" stroke="var(--blue)"/><circle cx="130" cy="360" r="8" stroke="var(--blue)"/><circle cx="220" cy="290" r="8" stroke="var(--blue)"/>
       <circle cx="500" cy="60" r="8" stroke="var(--amber)"/><circle cx="400" cy="110" r="8" stroke="var(--amber)"/>
       <circle cx="500" cy="360" r="8" stroke="var(--green)"/><circle cx="390" cy="300" r="8" stroke="var(--green)"/></g>
       <text class="lbl" x="50" y="68" text-anchor="middle">Test design</text>
       <text class="lbl" x="108" y="118" text-anchor="middle">End-to-end</text>
       <text class="lbl" x="214" y="146">Regression</text>
-      <text class="lbl" x="60" y="390" text-anchor="middle">Selenium</text>
+      <text class="lbl" x="60" y="390" text-anchor="middle">Jira</text>
       <text class="lbl" x="130" y="390" text-anchor="middle">Postman</text>
-      <text class="lbl" x="206" y="295" text-anchor="end">Playwright, next</text>
+      <text class="lbl" x="206" y="295" text-anchor="end">Azure DevOps</text>
       <text class="lbl" x="500" y="38" text-anchor="middle">Log analysis</text>
       <text class="lbl" x="414" y="115">Bug reports</text>
       <text class="lbl" x="500" y="390" text-anchor="middle">Wireshark</text>
       <text class="lbl" x="404" y="305">Real-time DDS</text>
       <text class="tag" x="20" y="124" style="fill:var(--red)">Testing</text>
-      <text class="tag" x="20" y="336" style="fill:var(--blue)">Automation</text>
+      <text class="tag" x="20" y="336" style="fill:var(--blue)">Tools</text>
       <text class="tag" x="540" y="94" text-anchor="end" style="fill:var(--amber)">AI</text>
       <text class="tag" x="540" y="336" text-anchor="end" style="fill:var(--green)">Systems</text>
       <circle cx="300" cy="210" r="28" fill="var(--bg)" stroke="var(--ink)" stroke-width="7"/>
       <text x="300" y="268" text-anchor="middle" class="you" style="font-weight:800;font-size:16px">Yaacov</text>
     </svg>
-    <figcaption class="mapnote">My skills by area. The faded station, Playwright, is what I'm learning now.</figcaption>
+    <figcaption class="mapnote">My skills by area.</figcaption>
   </figure>
 </div></section>
 
@@ -163,8 +163,8 @@ nav a:hover{color:var(--ink)}
       <p class="sub">Tools I designed for the team, built with Claude</p>
       <ul>
         <li><b>Log collector (PowerShell):</b> gathers logs from 37 computers across 5 environments, with nothing to install on them. Collecting the logs for a complex bug went from 20 to 30 minutes down to about one.</li>
-        <li><b>Log analyzer (Python):</b> parses 9 log formats, produces an HTML report for the QA team, explains errors based on the source code and drafts bug reports. Covered by more than 190 automated tests.</li>
-        <li><b>AI for QA:</b> connected Azure DevOps / TFS to Claude, wrote a "Senior QA Agent" prompt for the team, and automated test case extraction from ATPs into Excel.</li>
+        <li><b>Log analyzer (Python):</b> parses 9 log formats, produces an HTML report for the QA team, explains errors based on the source code and drafts bug reports.</li>
+        <li><b>AI for QA:</b> connected Azure DevOps / TFS to Claude, wrote a "Senior QA Agent" prompt for the team, and set up the extraction of test cases from ATPs into Excel.</li>
       </ul>
     </li>
     <li class="stop">
@@ -201,7 +201,7 @@ nav a:hover{color:var(--ink)}
   <div class="work">
     <div class="item"><i style="background:var(--green)"></i>
       <div><h3>Log collector and log analyzer</h3>
-      <p>In-house tools I designed at Bagira and built with Claude. The collector (PowerShell) pulls logs from 37 computers across 5 environments in about a minute, instead of 20 to 30. The analyzer (Python) reads 9 log formats, explains each error from the source code, drafts the bug report and writes an HTML summary for the team. It is covered by more than 190 automated tests.</p></div>
+      <p>In-house tools I designed at Bagira and built with Claude. The collector (PowerShell) pulls logs from 37 computers across 5 environments in about a minute, instead of 20 to 30. The analyzer (Python) reads 9 log formats, explains each error from the source code, drafts the bug report and writes an HTML summary for the team.</p></div>
       <span class="go" style="color:var(--mute)">Internal tool</span></div>
     <div class="item"><i style="background:var(--red)"></i>
       <div><h3>Burger Bar: exploratory QA on a live site</h3>
@@ -211,10 +211,6 @@ nav a:hover{color:var(--ink)}
       <div><h3>Panzer Delicatessen online store</h3>
       <p>Built and launched on Shopify for a kosher deli: catalog, cart, checkout and multilingual pages, tested across devices before launch.</p></div>
       <a class="go" href="https://panzer-delicatessen.com/en">Visit the store</a></div>
-    <div class="item"><i style="background:var(--blue)"></i>
-      <div><h3>Playwright test framework<span class="badge">In progress</span></h3>
-      <p>UI and API tests in Python with Playwright and pytest, which I design and build with Claude, running on every push with GitHub Actions and a published report. The code will be public on GitHub.</p></div>
-      <span class="go" style="color:var(--mute)">Coming soon</span></div>
   </div>
 </div></section>
 
@@ -229,10 +225,10 @@ nav a:hover{color:var(--ink)}
 <section class="band" id="skills"><div class="wrap">
   <h2>Skills</h2>
   <div class="lines">
-    <div class="ln" style="--c:var(--red)"><h3>Testing</h3><ul><li>Test design: STP, STD, ATP / ATR</li><li>End-to-end and regression</li><li>Load and stability testing</li><li>Root cause analysis</li><li>Jira, TestRail, Azure DevOps</li></ul></div>
-    <div class="ln" style="--c:var(--blue)"><h3>Automation</h3><ul><li>Designing QA tools built with Claude (Python, PowerShell)</li><li>Postman and REST APIs, SQL</li><li>Selenium WebDriver and Java (training)</li><li>JSON, HTML, CSS</li></ul></div>
-    <div class="ln" style="--c:var(--amber)"><h3>AI</h3><ul><li>Claude connected to Azure DevOps for the team</li><li>"Senior QA Agent" prompt for the QA team</li><li>AI workflows for log analysis, bug reports and investigations, used in production</li><li>Directing AI coding agents: a precise brief, then checking every fix</li><li>Prompt engineering for QA work</li><li>Claude, Gemini, NotebookLM</li><li>AI images and video: Nano Banana, Higgsfield</li></ul></div>
-    <div class="ln" style="--c:var(--green)"><h3>Systems</h3><ul><li>Multi-station simulation systems</li><li>Distributed and client-server systems</li><li>Real-time data (DDS)</li><li>Wireshark, DDS Monitor, GBB Explorer</li><li>Hardware integration</li></ul></div>
+    <div class="ln" style="--c:var(--red)"><h3>Testing</h3><ul><li>Test design: STP, STD, ATP / ATR</li><li>End-to-end and regression</li><li>Load and stability testing</li><li>Root cause analysis</li></ul></div>
+    <div class="ln" style="--c:var(--blue)"><h3>Tools</h3><ul><li>Azure DevOps (TFS), Jira, TestRail</li><li>Postman and REST APIs</li><li>Wireshark, DDS Monitor, GBB Explorer</li><li>SQL, JSON, HTML, CSS</li></ul></div>
+    <div class="ln" style="--c:var(--amber)"><h3>AI</h3><ul><li>QA tools I design and have built with Claude</li><li>Claude connected to Azure DevOps for the team</li><li>"Senior QA Agent" prompt for the QA team</li><li>AI workflows for log analysis, bug reports and investigations, used in production</li><li>Directing AI coding agents: a precise brief, then checking every fix</li><li>Prompt engineering for QA work</li><li>Claude, Gemini, NotebookLM</li><li>AI images and video: Nano Banana, Higgsfield</li></ul></div>
+    <div class="ln" style="--c:var(--green)"><h3>Systems</h3><ul><li>Multi-station simulation systems</li><li>Distributed and client-server systems</li><li>Real-time data (DDS)</li><li>Hardware integration</li></ul></div>
   </div>
 </div></section>
 
