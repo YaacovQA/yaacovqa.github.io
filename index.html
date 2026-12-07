@@ -31,7 +31,7 @@ html{scroll-padding-top:72px;scroll-behavior:smooth}
 .sec{display:flex;align-items:center;gap:14px;font-size:clamp(28px,3.6vw,40px);margin-bottom:28px}
 .sec::before{content:"";width:44px;height:12px;border-radius:6px;background:var(--c,var(--ink));flex:none}
 .skip{position:absolute;left:12px;top:-60px;z-index:10;background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:8px;font-weight:700}.skip:focus{top:12px}
-@media print{body{-webkit-print-color-adjust:exact;print-color-adjust:exact}header{position:static}.skip{display:none}.map .line{animation:none;stroke-dashoffset:0}}
+@media print{body{-webkit-print-color-adjust:exact;print-color-adjust:exact}header{position:static}.skip{display:none}.map .line{animation:none;stroke-dashoffset:0}footer{break-inside:avoid}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
@@ -303,7 +303,7 @@ footer p{max-width:56ch;margin:0 0 24px;opacity:.85}
     <a href="tel:+972549431930">+972 54 943 1930</a>
     <a href="https://www.linkedin.com/in/yaacov-mettoudi-0b5a25161/" target="_blank" rel="noopener">LinkedIn</a>
   </div>
-  <p class="small">Found a bug on this page? Tell me. Professional habit.</p>
+  <p class="small">Found a bug on this page? Tell me. I already filed eleven: <a href="Portfolio-Test-Report.pdf" target="_blank" rel="noopener">the test report</a>.</p>
 </div></footer>
 
 </body>
